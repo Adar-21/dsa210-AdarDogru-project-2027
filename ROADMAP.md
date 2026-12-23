@@ -19,11 +19,11 @@
 ## Aşama 3 — GitHub değerlendirme hazırlığı (26–30 Aralık hedef)
 - [x] Mevcut teslim edilen GitHub URL'sini doğrula: repo public, main dalı.
 - [x] Repo geçmişi kontrol edildi; başlangıç commit'i korunacak.
-- [x] Gerçek kupon-odaklı geliştirme ve doğrulama paketi hazır; tek gerçek ilerleme commit'i, başlangıç geçmişi korunarak.
+- [x] Gerçek kupon-odaklı geliştirme ve doğrulama paketi GitHub'a aktarıldı; başlangıç geçmişi korundu.
 - [ ] Ham veriyi yayımlama; özel veriyle yeniden üretim biçimini course TA ile teyit et.
-- [x] Açık paylaşım paketi hazır: agregalar, kod ve rapor; ham veri yok.
+- [x] Açık paylaşım paketi yüklendi: agregalar, kod ve rapor; ham veri yok.
 - [x] Yerelde README bağlantıları, gerçek notebook çalışması ve grafik görünümü doğrulandı.
-- [ ] GitHub üzerinden son dosya erişim kontrolü.
+- [x] GitHub üzerinden 21 dosyanın main dalında erişimi ve README'nin işlenmesi doğrulandı.
 
 ## Aşama 4 — Sanity check ve teslim (31 Aralık–10 Ocak hedef)
 - [ ] Adar'ın araştırmayı kendi cümleleriyle savunması; sorular ve prova.

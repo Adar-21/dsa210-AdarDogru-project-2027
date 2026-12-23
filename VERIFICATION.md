@@ -8,3 +8,5 @@
 - Official account-data request is optional; the analysis is not conditional on a reply.
 
 Repository evaluation requires the originally submitted URL to remain unchanged and public. The student should review the interpretation and practice the defense; any private-data verification arrangement must follow course instructions. This record is not instructor acceptance or a grade.
+
+GitHub publication: after explicit approval for the aggregate results, the public repository at the original URL was updated on main. The existing initial commit was preserved. Remote commit c94bafa contains all 21 intended files; the GitHub README rendering endpoint returned the project heading. No private CSV or receipt files were published.
