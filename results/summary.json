@@ -1,0 +1,523 @@
+{
+  "source_audit": {
+    "orders": 287,
+    "unique_order_keys": 287,
+    "all_coupon_orders": 211,
+    "all_no_coupon_orders": 76,
+    "total_coupon_discount_try": 26975.0,
+    "total_quoted_try": 128654.98,
+    "companion_integrity": {
+      "priced_items_PRIVATE.csv": {
+        "status": "verified",
+        "rows": 1056,
+        "orphan_order_keys": 0,
+        "amount_mismatches": 0
+      },
+      "receipt_ledger_PRIVATE.csv": {
+        "status": "verified",
+        "rows": 1549,
+        "orphan_order_keys": 0,
+        "amount_mismatches": 0
+      }
+    }
+  },
+  "subtypes": {
+    "coupon_only": {
+      "n": 129,
+      "gross_median": 475.0,
+      "net_median": 325.0
+    },
+    "coupon_and_other": {
+      "n": 52,
+      "gross_median": 442.0,
+      "net_median": 270.505
+    },
+    "other_only": {
+      "n": 19,
+      "gross_median": 440.0,
+      "net_median": 379.9
+    },
+    "no_discount": {
+      "n": 36,
+      "gross_median": 325.0,
+      "net_median": 336.495
+    }
+  },
+  "primary_coupon_any_vs_no_coupon": {
+    "audit": {
+      "total": 287,
+      "restaurant": 240,
+      "market": 47,
+      "reconciled": 258,
+      "restaurant_reconciled": 240,
+      "possible_cancelled_restaurant": 4,
+      "primary_n": 236,
+      "period_years": [
+        2024,
+        2026
+      ]
+    },
+    "descriptive": {
+      "comparison": {
+        "n": 55,
+        "gross": {
+          "median": 390.0,
+          "q1": 300.0,
+          "q3": 587.5
+        },
+        "net": {
+          "median": 353.99,
+          "q1": 310.985,
+          "q3": 502.0
+        },
+        "priced_lines": {
+          "median": 2,
+          "q1": 1.0,
+          "q3": 3.0
+        },
+        "total_explicit_discount": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 64.45
+        }
+      },
+      "exposed": {
+        "n": 181,
+        "gross": {
+          "median": 456.0,
+          "q1": 352.0,
+          "q3": 510.0
+        },
+        "net": {
+          "median": 309.9,
+          "q1": 251.0,
+          "q3": 363.99
+        },
+        "priced_lines": {
+          "median": 2,
+          "q1": 2.0,
+          "q3": 3.0
+        },
+        "total_explicit_discount": {
+          "median": 150.0,
+          "q1": 100.0,
+          "q3": 200.0
+        }
+      }
+    },
+    "stratified": {
+      "year": {
+        "n": 136,
+        "strata": 13,
+        "sellers": 8,
+        "gross_pct": 10.393190013166224,
+        "net_pct": -16.851556243223758,
+        "priced_line_diff": 0.36610324330951244,
+        "permutation_p": 0.01399930003499825,
+        "naive_bootstrap_95": [
+          2.8141990013540545,
+          17.526445202376053
+        ],
+        "n_exposed": 94,
+        "n_comparison": 42
+      },
+      "quarter": {
+        "n": 103,
+        "strata": 16,
+        "sellers": 7,
+        "gross_pct": 17.374855127787292,
+        "net_pct": -9.915733635781507,
+        "priced_line_diff": 0.5722720040197639,
+        "permutation_p": 0.00014999250037498125,
+        "naive_bootstrap_95": [
+          11.887253942333057,
+          23.796257189739073
+        ],
+        "n_exposed": 71,
+        "n_comparison": 32
+      },
+      "month": {
+        "n": 32,
+        "strata": 10,
+        "sellers": 7,
+        "gross_pct": 4.050925104022036,
+        "net_pct": -16.602352224648083,
+        "priced_line_diff": 0.14932126696832576,
+        "permutation_p": 0.5032248387580621,
+        "naive_bootstrap_95": [
+          -1.293938368162724,
+          10.199438445619553
+        ],
+        "n_exposed": 18,
+        "n_comparison": 14
+      }
+    },
+    "seller_cluster_sign_flip_p": 0.03125,
+    "leave_one_seller_out_range": [
+      13.832541841158985,
+      18.97236283830798
+    ],
+    "min_two_per_arm": {
+      "n": 48,
+      "strata": 5,
+      "gross_pct": 13.337174397250404
+    },
+    "nearest_date": [
+      {
+        "days": 7,
+        "pairs": 9,
+        "gross_pct": 5.987072735524634,
+        "net_pct": -15.23270436118447
+      },
+      {
+        "days": 14,
+        "pairs": 14,
+        "gross_pct": 5.216798338884381,
+        "net_pct": -16.27673491646346
+      },
+      {
+        "days": 30,
+        "pairs": 24,
+        "gross_pct": 14.404024376486818,
+        "net_pct": -11.087601347863991
+      },
+      {
+        "days": 60,
+        "pairs": 30,
+        "gross_pct": 18.6878085343687,
+        "net_pct": -9.655185662548838
+      }
+    ],
+    "including_flagged_cancellations": {
+      "n": 240,
+      "quarter_gross_pct": 17.374855127787292
+    },
+    "settings": {
+      "seed": 2102027,
+      "permutation_trials": 20000,
+      "bootstrap_trials": 4000
+    },
+    "exposure_definition": {
+      "exposed": "Any displayed coupon",
+      "comparison": "No displayed coupon (may include other discount)"
+    }
+  },
+  "strict_coupon_only_vs_no_discount": {
+    "audit": {
+      "total": 215,
+      "restaurant": 168,
+      "market": 47,
+      "reconciled": 186,
+      "restaurant_reconciled": 168,
+      "possible_cancelled_restaurant": 3,
+      "primary_n": 165,
+      "period_years": [
+        2024,
+        2026
+      ]
+    },
+    "descriptive": {
+      "comparison": {
+        "n": 36,
+        "gross": {
+          "median": 325.0,
+          "q1": 293.75,
+          "q3": 414.725
+        },
+        "net": {
+          "median": 336.495,
+          "q1": 300.0,
+          "q3": 429.4225
+        },
+        "priced_lines": {
+          "median": 2.0,
+          "q1": 1.0,
+          "q3": 3.0
+        },
+        "total_explicit_discount": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        }
+      },
+      "exposed": {
+        "n": 129,
+        "gross": {
+          "median": 475.0,
+          "q1": 354.0,
+          "q3": 505.0
+        },
+        "net": {
+          "median": 325.0,
+          "q1": 260.0,
+          "q3": 364.99
+        },
+        "priced_lines": {
+          "median": 2,
+          "q1": 2.0,
+          "q3": 3.0
+        },
+        "total_explicit_discount": {
+          "median": 150.0,
+          "q1": 100.0,
+          "q3": 150.0
+        }
+      }
+    },
+    "stratified": {
+      "year": {
+        "n": 101,
+        "strata": 10,
+        "sellers": 7,
+        "gross_pct": 14.572071158119964,
+        "net_pct": -16.75107278303901,
+        "priced_line_diff": 0.38004203595575503,
+        "permutation_p": 0.0011499425028748563,
+        "naive_bootstrap_95": [
+          4.713751515811956,
+          23.783762000655724
+        ],
+        "n_exposed": 70,
+        "n_comparison": 31
+      },
+      "quarter": {
+        "n": 86,
+        "strata": 13,
+        "sellers": 6,
+        "gross_pct": 17.24581139818041,
+        "net_pct": -11.44782160641977,
+        "priced_line_diff": 0.5668222094059665,
+        "permutation_p": 0.00014999250037498125,
+        "naive_bootstrap_95": [
+          11.297412368692001,
+          23.375362572308152
+        ],
+        "n_exposed": 61,
+        "n_comparison": 25
+      },
+      "month": {
+        "n": 22,
+        "strata": 8,
+        "sellers": 6,
+        "gross_pct": 3.9267053723636676,
+        "net_pct": -18.304166840572925,
+        "priced_line_diff": 0.11726384364820845,
+        "permutation_p": 0.5768711564421779,
+        "naive_bootstrap_95": [
+          -1.2817337541824398,
+          9.409945092220292
+        ],
+        "n_exposed": 12,
+        "n_comparison": 10
+      }
+    },
+    "seller_cluster_sign_flip_p": 0.125,
+    "leave_one_seller_out_range": [
+      11.100551184266006,
+      19.30266984088965
+    ],
+    "min_two_per_arm": {
+      "n": 38,
+      "strata": 4,
+      "gross_pct": 14.337009871263012
+    },
+    "nearest_date": [
+      {
+        "days": 7,
+        "pairs": 6,
+        "gross_pct": -0.8263120867247759,
+        "net_pct": -23.443290436082904
+      },
+      {
+        "days": 14,
+        "pairs": 9,
+        "gross_pct": 1.8296374413501122,
+        "net_pct": -20.66831796893331
+      },
+      {
+        "days": 30,
+        "pairs": 19,
+        "gross_pct": 15.153530135646065,
+        "net_pct": -11.945606124498354
+      },
+      {
+        "days": 60,
+        "pairs": 24,
+        "gross_pct": 21.296446331681988,
+        "net_pct": -9.244905254197509
+      }
+    ],
+    "including_flagged_cancellations": {
+      "n": 168,
+      "quarter_gross_pct": 17.24581139818041
+    },
+    "settings": {
+      "seed": 2102027,
+      "permutation_trials": 20000,
+      "bootstrap_trials": 4000
+    },
+    "exposure_definition": {
+      "exposed": "Coupon only",
+      "comparison": "No explicit discount"
+    }
+  },
+  "original_all_discount_vs_no_discount": {
+    "audit": {
+      "total": 287,
+      "restaurant": 240,
+      "market": 47,
+      "reconciled": 258,
+      "restaurant_reconciled": 240,
+      "possible_cancelled_restaurant": 4,
+      "primary_n": 236,
+      "period_years": [
+        2024,
+        2026
+      ]
+    },
+    "descriptive": {
+      "comparison": {
+        "n": 36,
+        "gross": {
+          "median": 325.0,
+          "q1": 293.75,
+          "q3": 414.725
+        },
+        "net": {
+          "median": 336.495,
+          "q1": 300.0,
+          "q3": 429.4225
+        },
+        "priced_lines": {
+          "median": 2.0,
+          "q1": 1.0,
+          "q3": 3.0
+        },
+        "total_explicit_discount": {
+          "median": 0.0,
+          "q1": 0.0,
+          "q3": 0.0
+        }
+      },
+      "exposed": {
+        "n": 200,
+        "gross": {
+          "median": 456.0,
+          "q1": 358.85,
+          "q3": 526.25
+        },
+        "net": {
+          "median": 324.5,
+          "q1": 252.0,
+          "q3": 370.0525
+        },
+        "priced_lines": {
+          "median": 2.0,
+          "q1": 2.0,
+          "q3": 3.0
+        },
+        "total_explicit_discount": {
+          "median": 150.0,
+          "q1": 100.0,
+          "q3": 187.805
+        }
+      }
+    },
+    "stratified": {
+      "year": {
+        "n": 104,
+        "strata": 10,
+        "sellers": 7,
+        "gross_pct": 13.601583062974425,
+        "net_pct": -17.060494860088188,
+        "priced_line_diff": 0.2782662188849814,
+        "permutation_p": 0.0026498675066246686,
+        "naive_bootstrap_95": [
+          4.274324007115816,
+          22.320980737529418
+        ],
+        "n_exposed": 73,
+        "n_comparison": 31
+      },
+      "quarter": {
+        "n": 86,
+        "strata": 13,
+        "sellers": 6,
+        "gross_pct": 17.24581139818041,
+        "net_pct": -11.44782160641977,
+        "priced_line_diff": 0.5668222094059665,
+        "permutation_p": 0.00014999250037498125,
+        "naive_bootstrap_95": [
+          11.297412368692001,
+          23.375362572308152
+        ],
+        "n_exposed": 61,
+        "n_comparison": 25
+      },
+      "month": {
+        "n": 22,
+        "strata": 8,
+        "sellers": 6,
+        "gross_pct": 3.9267053723636676,
+        "net_pct": -18.304166840572925,
+        "priced_line_diff": 0.11726384364820845,
+        "permutation_p": 0.5768711564421779,
+        "naive_bootstrap_95": [
+          -1.2817337541824398,
+          9.409945092220292
+        ],
+        "n_exposed": 12,
+        "n_comparison": 10
+      }
+    },
+    "seller_cluster_sign_flip_p": 0.125,
+    "leave_one_seller_out_range": [
+      11.100551184266006,
+      19.30266984088965
+    ],
+    "min_two_per_arm": {
+      "n": 38,
+      "strata": 4,
+      "gross_pct": 14.337009871263012
+    },
+    "nearest_date": [
+      {
+        "days": 7,
+        "pairs": 6,
+        "gross_pct": -0.8263120867247759,
+        "net_pct": -23.443290436082904
+      },
+      {
+        "days": 14,
+        "pairs": 9,
+        "gross_pct": 1.8296374413501122,
+        "net_pct": -20.66831796893331
+      },
+      {
+        "days": 30,
+        "pairs": 19,
+        "gross_pct": 15.153530135646065,
+        "net_pct": -11.945606124498354
+      },
+      {
+        "days": 60,
+        "pairs": 24,
+        "gross_pct": 21.296446331681988,
+        "net_pct": -9.244905254197509
+      }
+    ],
+    "including_flagged_cancellations": {
+      "n": 240,
+      "quarter_gross_pct": 17.24581139818041
+    },
+    "settings": {
+      "seed": 2102027,
+      "permutation_trials": 20000,
+      "bootstrap_trials": 4000
+    },
+    "exposure_definition": {
+      "exposed": "Any explicit discount",
+      "comparison": "No explicit discount"
+    }
+  }
+}
