@@ -33,6 +33,29 @@ class ProjectTests(unittest.TestCase):
         strict=r["strict_coupon_only_vs_no_discount"]
         self.assertEqual(strict["audit"]["primary_n"],165)
         self.assertEqual(strict["seller_cluster_sign_flip_p"],.125)
+    def test_public_data_schema(self):
+        from public_data import load_public, FIELDS
+        rows,edges,manifest=load_public()
+        self.assertEqual(len(rows),240)
+        self.assertEqual(len(core.primary(rows)),236)
+        self.assertEqual(len(edges),232)
+        self.assertEqual(sum(v["n"] for v in manifest["market_aggregate_by_subtype"].values()),47)
+        self.assertNotIn("timestamp",FIELDS)
+        self.assertNotIn("merchant",FIELDS)
+    def test_independent_public_recomputation(self):
+        expected=json.loads((ROOT/"results"/"summary.json").read_text())
+        observed=c.run_public()
+        def compare(a,b):
+            if isinstance(a,dict):
+                self.assertEqual(a.keys(),b.keys())
+                for k in a:compare(a[k],b[k])
+            elif isinstance(a,list):
+                self.assertEqual(len(a),len(b))
+                for x,y in zip(a,b):compare(x,y)
+            elif isinstance(a,float):
+                self.assertTrue(math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-10),(a,b))
+            else:self.assertEqual(a,b)
+        compare(expected,observed)
     def test_private_source_if_present(self):
         p=Path(os.environ.get("DSA210_PRIVATE_INPUT",str(c.DEFAULT)))
         if not p.is_file():self.skipTest("Private source is not publicly shipped")

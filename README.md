@@ -48,7 +48,7 @@ The stricter coupon-only comparison and the original all-discount comparison are
 
 ## Read and reproduce
 
-- [Analysis notebook](analysis.ipynb), with Python-captured output and figures
+- [Analysis notebook](analysis.ipynb), with actual public-data computation and figures
 - [Research report](REPORT.md)
 - [Data provenance and dictionary](DATA_DICTIONARY.md)
 - [Presentation and defense](PRESENTATION.md)
@@ -56,16 +56,19 @@ The stricter coupon-only comparison and the original all-discount comparison are
 - [Project roadmap](ROADMAP.md)
 - [Verification record](VERIFICATION.md)
 - [Machine-readable aggregate results](results/summary.json)
+- [Pseudonymized restaurant analysis data](data/restaurant_orders.csv)
+- [Ranked time-window candidates](data/nearest_pair_candidates.csv)
+- [Market aggregate and historical source audit](data/source_manifest.json)
 
-The analysis uses Python 3.10+ standard library only; no API, external dataset or paid software is required. Jupyter is optional.
+The analysis uses Python 3.10+ standard library only; no API, external dataset or paid software is required. Jupyter is optional. The [reproduction workflow](.github/workflows/reproduce.yml) runs the public-data tests on GitHub Actions.
 
 ```sh
 python3 -m unittest discover -s tests -v
-python3 src/coupon_analysis.py --input /path/to/private/orders.csv
+python3 src/coupon_analysis.py
 python3 src/figures.py
 ```
 
-The private enriched CSV is deliberately not distributed here. It contains detailed personal purchases and merchant names. The owner has the source archive and can run the analysis with the file supplied above; optional adjacent private item/ledger files are verified automatically if present. The public package shows only aggregate results, code and precomputed notebook outputs. Without private input, a reviewer cannot independently regenerate empirical quantities; private demonstration is a possible alternative subject to course approval.
+**Independent replication:** the bundled data are real analysis-required records, not synthetic: 240 pseudonymized restaurant orders (including four flagged cancellations), 232 eligible exposure-discordant candidate pairs with ordinal gap ranks and window membership, and aggregate information for 47 excluded market orders. All published numerical results and sensitivity checks regenerate exactly from these files. Year/month and numeric monetary values are retained; names, exact timestamps, product descriptions, payment details, original receipt and email identifiers are not. The public rows are pseudonymized personal order observations, not anonymous population data. Original raw receipts and companion ledgers remain private; the manifest preserves their historical audit counts, which cannot be independently revalidated from the minimized release. An optional private-source rerun uses `python3 src/coupon_analysis.py --input /path/to/private/orders.csv`.
 
 **Limitations:** The receipt only tells us that a coupon was redeemed, not whether one was available or what would have happened without it. Unknown eligibility, selection, inflation, restaurant preferences, other discounts, shared meals, missing/failed orders, serial dependence and imperfect cancellation linkage limit inference. The request for official account data is pending, but is not necessary for this question.
 

@@ -9,6 +9,7 @@ import core
 
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT=ROOT/"private"/"orders.csv"
+PUBLIC=ROOT/"data"
 D=Decimal
 REQUIRED={"order_key","source_key","order_datetime_tr","merchant","category",
 "priced_item_subtotal_try","confirmed_order_total_try","coupon_line_present",
@@ -91,35 +92,61 @@ def label_exposure(result, exposed, comparison):
     result["exposure_definition"]={"exposed":exposed,"comparison":comparison}
     return result
 
-def run(path=DEFAULT, trials=20000):
-    raw,rows=load_receipts(path)
+def analyze_rows(rows,source_audit,trials=20000,candidate_edges=None,market=None):
     eligible=core.primary(rows)
-    main=label_exposure(core.analyze(rows,trials=trials),"Any displayed coupon","No displayed coupon (may include other discount)")
-    # Comparison: coupon-only receipts vs receipts with no explicit order-level discount.
+    main=label_exposure(core.analyze(rows,trials=trials,candidate_edges=candidate_edges),"Any displayed coupon","No displayed coupon (may include other discount)")
     strict=[r for r in rows if subtype(r) in ("coupon_only","no_discount")]
-    strict_res=label_exposure(core.analyze(strict,trials=trials),"Coupon only","No explicit discount")
-    # Original project exposure for transparent comparison with v1.
+    strict_res=label_exposure(core.analyze(strict,trials=trials,candidate_edges=candidate_edges),"Coupon only","No explicit discount")
     all_discount=[{**r,"discounted":r["discount_try"]>0} for r in rows]
-    general=label_exposure(core.analyze(all_discount,trials=trials),"Any explicit discount","No explicit discount")
+    general=label_exposure(core.analyze(all_discount,trials=trials,candidate_edges=candidate_edges),"Any explicit discount","No explicit discount")
+    if market is not None:
+        def add_market(result, groups):
+            a=result["audit"]
+            for k in groups:
+                g=market[k]
+                a["total"]+=g["n"];a["market"]+=g["n"];a["reconciled"]+=g["reconciled"]
+                if g["n"]:
+                    a["period_years"]=[min(a["period_years"][0],g["min_year"]),max(a["period_years"][1],g["max_year"])]
+        add_market(main,market)
+        add_market(general,market)
+        add_market(strict_res,["coupon_only","no_discount"])
     groups={}
     for name in ("coupon_only","coupon_and_other","other_only","no_discount"):
         sub=[r for r in eligible if subtype(r)==name]
         groups[name]={"n":len(sub),"gross_median":st.median(r["listed_items_subtotal_try"] for r in sub),
                       "net_median":st.median(r["quoted_total_try"] for r in sub)}
-    return {"source_audit":{"orders":len(raw),"unique_order_keys":len({r["order_key"] for r in raw}),
-                            "all_coupon_orders":sum(r["coupon_try"]>0 for r in rows),
-                            "all_no_coupon_orders":sum(r["coupon_try"]==0 for r in rows),
-                            "total_coupon_discount_try":round(sum(r["coupon_try"] for r in rows),2),
-                            "total_quoted_try":round(sum(r["quoted_total_try"] for r in rows),2),
-                            "companion_integrity":validate_companions(path,raw)},
-            "subtypes":groups,"primary_coupon_any_vs_no_coupon":main,
-            "strict_coupon_only_vs_no_discount":strict_res,"original_all_discount_vs_no_discount":general}
+    return {"source_audit":source_audit,"subtypes":groups,
+            "primary_coupon_any_vs_no_coupon":main,
+            "strict_coupon_only_vs_no_discount":strict_res,
+            "original_all_discount_vs_no_discount":general}
+
+def run(path=DEFAULT, trials=20000):
+    raw,rows=load_receipts(path)
+    audit={"orders":len(raw),"unique_order_keys":len({r["order_key"] for r in raw}),
+           "all_coupon_orders":sum(r["coupon_try"]>0 for r in rows),
+           "all_no_coupon_orders":sum(r["coupon_try"]==0 for r in rows),
+           "total_coupon_discount_try":round(sum(r["coupon_try"] for r in rows),2),
+           "total_quoted_try":round(sum(r["quoted_total_try"] for r in rows),2),
+           "companion_integrity":validate_companions(path,raw)}
+    return analyze_rows(rows,audit,trials=trials)
+
+def run_public(folder=PUBLIC,trials=20000):
+    from public_data import load_public
+    rows,edges,manifest=load_public(folder)
+    market=manifest["market_aggregate_by_subtype"]
+    n=len(rows)+sum(x["n"] for x in market.values())
+    coupon_n=sum(r["coupon_try"]>0 for r in rows)+sum(market[k]["n"] for k in ("coupon_only","coupon_and_other"))
+    audit={"orders":n,"unique_order_keys":n,"all_coupon_orders":coupon_n,"all_no_coupon_orders":n-coupon_n,
+           "total_coupon_discount_try":round(sum(r["coupon_try"] for r in rows)+sum(x["total_coupon_try"] for x in market.values()),2),
+           "total_quoted_try":round(sum(r["quoted_total_try"] for r in rows)+sum(x["total_quoted_try"] for x in market.values()),2),
+           "companion_integrity":manifest["historical_private_companion_audit"]}
+    return analyze_rows(rows,audit,trials=trials,candidate_edges=edges,market=market)
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(); p.add_argument("--input",type=Path,default=DEFAULT)
+    p=argparse.ArgumentParser(); p.add_argument("--input",type=Path,default=None,help="Optional private enriched source; defaults to bundled public data")
     p.add_argument("--output",type=Path,default=ROOT/"results"/"summary.json")
     a=p.parse_args()
-    if not a.input.is_file():p.error("Supply the private enriched orders.csv using --input")
-    r=run(a.input);a.output.parent.mkdir(parents=True,exist_ok=True)
+    if a.input is not None and not a.input.is_file():p.error("Private input not found")
+    r=run(a.input) if a.input else run_public();a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(r,indent=2,allow_nan=False)+"\n")
     print("Wrote aggregate results:",a.output)

@@ -127,15 +127,24 @@ def describe(rows):
             result[label][name]={"median":st.median(x),"q1":percentile(x,.25),"q3":percentile(x,.75)}
     return result
 
-def nearest_pairs(rows, days):
+def nearest_pairs(rows, days, candidate_edges=None):
     pairs=[]
-    for a in rows:
-        if a["discounted"]: continue
-        for b in rows:
-            if not b["discounted"] or a["seller_alias"] != b["seller_alias"]: continue
-            gap=abs((a["timestamp"]-b["timestamp"]).total_seconds())/86400
-            if gap<=days:
-                pairs.append((gap,a["order_alias"],b["order_alias"],a,b))
+    if candidate_edges is not None:
+        indexed={r["order_alias"]:r for r in rows}
+        for edge in candidate_edges:
+            i,j,rank,minimum=edge
+            if minimum>days or i not in indexed or j not in indexed:continue
+            a,b=indexed[i],indexed[j]
+            if a["discounted"]==b["discounted"]:continue
+            if a["discounted"]:a,b=b,a
+            pairs.append((rank,a["order_alias"],b["order_alias"],a,b))
+    else:
+        for a in rows:
+            if a["discounted"]: continue
+            for b in rows:
+                if not b["discounted"] or a["seller_alias"] != b["seller_alias"]: continue
+                gap=abs((a["timestamp"]-b["timestamp"]).total_seconds())/86400
+                if gap<=days: pairs.append((gap,a["order_alias"],b["order_alias"],a,b))
     used=set(); selected=[]
     for _, i,j,a,b in sorted(pairs,key=lambda x:x[:3]):
         if i not in used and j not in used:
@@ -144,7 +153,7 @@ def nearest_pairs(rows, days):
             "gross_pct":pct(st.mean(gross(b)-gross(a) for a,b in selected)) if selected else None,
             "net_pct":pct(st.mean(net(b)-net(a) for a,b in selected)) if selected else None}
 
-def analyze(rows, trials=20000):
+def analyze(rows, trials=20000, candidate_edges=None):
     p=primary(rows)
     result={"audit":{"total":len(rows),"restaurant":sum(r["category"]=="restaurant" for r in rows),
                      "market":sum(r["category"]=="market" for r in rows),
@@ -169,7 +178,7 @@ def analyze(rows, trials=20000):
     thick={k:v for k,v in q.items() if min(map(len,v))>=2}
     result["min_two_per_arm"]={"n":sum(len(a)+len(b) for a,b in thick.values()),
                                 "strata":len(thick),"gross_pct":pct(statistic(arms(thick,gross)))}
-    result["nearest_date"]=[nearest_pairs(p,d) for d in (7,14,30,60)]
+    result["nearest_date"]=[nearest_pairs(p,d,candidate_edges) for d in (7,14,30,60)]
     result["including_flagged_cancellations"]={"n":len([r for r in rows if r["category"]=="restaurant" and r["reconciled"]]),
         "quarter_gross_pct":pct(statistic(arms(group_rows([r for r in rows if r["category"]=="restaurant" and r["reconciled"]],"quarter"),gross)))}
     result["settings"]={"seed":SEED,"permutation_trials":trials,"bootstrap_trials":4000}

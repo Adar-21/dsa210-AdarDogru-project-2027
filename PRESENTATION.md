@@ -35,4 +35,4 @@ Closest-date pairs yield a smaller basket contrast. My contribution is to test w
 - Why p-values are not conclusive? No randomized assignment, clustering, selection, exploratory model; seller-level and shorter-time checks matter.
 - Can you estimate the probability of ordering after receiving a coupon? Not with confirmation-only data. Need coupon availability and no-order opportunities.
 - Why not use all 1,005 messages as orders? Confirmation, invoice, refund and promotion notices are different event types; adding them would duplicate or invent purchases.
-- Can the teacher rerun? Code and aggregates are visible. Private source can be rerun by owner; course-approved verification is still to be arranged. No raw personal records on public GitHub.
+- Can the teacher rerun? Yes. The public analytic dataset and ranked pair table reproduce all numerical results with Python. Original receipts and ledgers stay private; the extraction/ledger audit cannot be recreated from the minimized release.

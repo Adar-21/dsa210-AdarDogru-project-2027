@@ -9,7 +9,7 @@ def code(s):
     with contextlib.redirect_stdout(cap):exec(compile(s,"analysis.ipynb","exec"),ns)
     cells.append({"cell_type":"code","execution_count":1+sum(c["cell_type"]=="code" for c in cells),
              "metadata":{},"source":s.splitlines(keepends=True),"outputs":[{"output_type":"stream","name":"stdout","text":cap.getvalue().splitlines(keepends=True)}]})
-md("""# The Coupon Paradox — coupon-specific, version 2
+md("""# The Coupon Paradox — coupon-specific, publicly reproducible
 **Adar Doğru · DSA210 · Fall 2026**
 
 Question: Among my restaurant receipts, is separately displayed coupon redemption associated with higher listed subtotal and lower quoted checkout total? Are the results stable after controlling for seller and calendar period?
@@ -25,13 +25,13 @@ if private_input.is_file():
     res=analysis.run(private_input)
     print("Mode: actual private-input computation.")
 else:
-    res=json.loads(Path("results/summary.json").read_text())
-    print("Mode: previously computed aggregates; private input absent.")
+    res=analysis.run_public()
+    print("Mode: actual computation from bundled pseudonymized public analysis data.")
 p=res["primary_coupon_any_vs_no_coupon"]
 print("Exposure:",p["exposure_definition"])
 """)
 md("""## 1. Source and eligibility
-My receipt archive provides 287 unique confirmations. Exclude 47 market orders (29 unreconciled receipts) and four probable restaurant cancellations. The enriched source separately records coupon and other order-level discount amounts. Check 1,056 product and 1,549 ledger rows against receipt aggregates, when the private tables are supplied.
+My receipt archive provides 287 unique confirmations. Exclude 47 market orders (29 unreconciled receipts) and four probable restaurant cancellations. The enriched source separately records coupon and other order-level discount amounts. Historical audit checked 1,056 product and 1,549 ledger rows against receipt aggregates. The public input has 240 pseudonymized restaurant rows, market aggregates, and ranked time-window candidates; it reproduces the analysis without releasing receipt timestamps or private ledgers.
 """)
 code("""for k,v in res["source_audit"].items():print(k,":",v)
 print("Primary audit:",p["audit"])
@@ -67,16 +67,16 @@ code("""for key in ("primary_coupon_any_vs_no_coupon","strict_coupon_only_vs_no_
 """)
 md("![Alternative exposures](figures/04_exposure_sensitivity.svg)")
 md("""## 5. Nearest-date pairing
-Match same seller, opposite coupon exposure, greedily choose nearest timestamp without reuse. Tight windows improve comparability but have very few pairs and different composition.
+Match same seller, opposite coupon exposure, greedily choose nearest time without reuse. Public inputs supply ordinal gap ranks and the minimum eligible window, not exact timestamps; the ordering and window membership are preserved. Tight windows improve comparability but have very few pairs and different composition.
 """)
 code("""for z in p["nearest_date"]:
     print(f"≤{z['days']:2d} days; {z['pairs']:2d} pairs; basket={z['gross_pct']:+.2f}% checkout={z['net_pct']:+.2f}%")
 """)
 md("![Close dates](figures/05_nearest_date.svg)")
 md("""## 6. Conclusion
-Coupon redemption is associated with larger listed baskets and lower quoted checkout totals in the quarter comparison. Shorter dates and stricter exposures weaken the evidence for a stable coupon-basket relationship. Offer availability, eligibility, unplaced orders, price changes, menu choices, serial dependence, cancellation and payment status remain unobserved. No causal claim; no population generalization. The analysis can be rerun privately without awaiting official account data. See [report](REPORT.md) and [data dictionary](DATA_DICTIONARY.md).
+Coupon redemption is associated with larger listed baskets and lower quoted checkout totals in the quarter comparison. Shorter dates and stricter exposures weaken the evidence for a stable coupon-basket relationship. Offer availability, eligibility, unplaced orders, price changes, menu choices, serial dependence, cancellation and payment status remain unobserved. No causal claim; no population generalization. The analysis can be independently rerun from the public data without awaiting official account data. Original receipt extraction and ledger validation remain private source audits. See [report](REPORT.md) and [data dictionary](DATA_DICTIONARY.md).
 """)
-for i,x in enumerate(cells):x["id"]=f"coupon-v2-{i:02d}"
+for i,x in enumerate(cells):x["id"]=f"coupon-v3-{i:02d}"
 nb={"cells":cells,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"python","version":sys.version.split()[0],"file_extension":".py"}},"nbformat":4,"nbformat_minor":5}
 (ROOT/"analysis.ipynb").write_text(json.dumps(nb,ensure_ascii=False,indent=1)+"\n")
 print("Notebook cells:",len(cells),"executed:",sum(c["cell_type"]=="code" for c in cells))

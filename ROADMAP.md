@@ -20,10 +20,10 @@
 - [x] Mevcut teslim edilen GitHub URL'sini doğrula: repo public, main dalı.
 - [x] Repo geçmişi kontrol edildi; başlangıç commit'i korunacak.
 - [x] Gerçek kupon-odaklı geliştirme ve doğrulama paketi GitHub'a aktarıldı; başlangıç geçmişi korundu.
-- [ ] Ham veriyi yayımlama; özel veriyle yeniden üretim biçimini course TA ile teyit et.
-- [x] Açık paylaşım paketi yüklendi: agregalar, kod ve rapor; ham veri yok.
+- [x] Bağımsız yeniden üretim: minimize edilmiş 240 restoran satırı, 232 eşleştirme adayı ve market özetiyle tüm sayısal sonuçlar birebir yeniden hesaplanıyor. Ham kaynak, kimlikler ve tam zamanlar özel.
+- [x] Açık paylaşım paketi: analiz verisi, agregalar, kod ve rapor; orijinal ham dosyalar yok.
 - [x] Yerelde README bağlantıları, gerçek notebook çalışması ve grafik görünümü doğrulandı.
-- [x] GitHub üzerinden 21 dosyanın main dalında erişimi ve README'nin işlenmesi doğrulandı.
+- [x] Önceki public yükleme ve README işlenmesi doğrulandı; v3 yeniden üretim ekleriyle genişletildi.
 
 ## Aşama 4 — Sanity check ve teslim (31 Aralık–10 Ocak hedef)
 - [ ] Adar'ın araştırmayı kendi cümleleriyle savunması; sorular ve prova.
